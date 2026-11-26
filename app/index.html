@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kakeibo — household budget, simply kept</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">家</div>
+    <div>
+      <h1>Kakeibo</h1>
+      <p class="tagline">Household budget, simply kept.</p>
+    </div>
+  </div>
+  <nav class="month-nav" aria-label="Month">
+    <button id="prevMonth" class="nav-btn" aria-label="Previous month">‹</button>
+    <div id="monthLabel" class="month-label">—</div>
+    <button id="nextMonth" class="nav-btn" aria-label="Next month">›</button>
+    <button id="thisMonth" class="today-btn">This month</button>
+  </nav>
+</header>
+
+<div id="sampleBanner" class="sample-banner" hidden>
+  <span><strong>Sample data.</strong> The entries below are examples so you can see how Kakeibo works. They are stored only in this browser.</span>
+  <button id="clearSample" class="banner-btn">Clear sample data</button>
+</div>
+
+<main>
+  <section class="cards" aria-label="Monthly summary">
+    <article class="card income">
+      <h2>Income</h2>
+      <p class="big" id="sumIncome">¥0</p>
+      <p class="sub" id="sumIncomeCount">0 entries</p>
+    </article>
+    <article class="card expense">
+      <h2>Expenses</h2>
+      <p class="big" id="sumExpense">¥0</p>
+      <p class="sub" id="sumExpenseCount">0 entries</p>
+    </article>
+    <article class="card balance">
+      <h2>Balance</h2>
+      <p class="big" id="sumBalance">¥0</p>
+      <p class="sub" id="sumBalanceNote">—</p>
+    </article>
+    <article class="card savings">
+      <h2>Savings rate</h2>
+      <p class="big" id="sumRate">—</p>
+      <p class="sub">share of income kept</p>
+      <div class="rate-bar"><div id="rateFill" class="rate-fill"></div></div>
+    </article>
+  </section>
+
+  <div class="layout">
+    <section class="panel chart-panel">
+      <div class="panel-head">
+        <h2>Spending by day</h2>
+        <span class="panel-note" id="chartNote"></span>
+      </div>
+      <canvas id="dailyChart" width="640" height="260" role="img" aria-label="Bar chart of expenses per day this month"></canvas>
+      <div class="panel-head second">
+        <h2>Where the money went</h2>
+      </div>
+      <div class="doughnut-row">
+        <canvas id="catChart" width="220" height="220" role="img" aria-label="Doughnut chart of expenses by category"></canvas>
+        <ul id="catBreakdown" class="breakdown"></ul>
+      </div>
+    </section>
+
+    <section class="panel add-panel">
+      <h2>Add an entry</h2>
+      <form id="entryForm">
+        <div class="seg" role="radiogroup" aria-label="Type">
+          <button type="button" id="typeExpense" class="seg-btn active">Expense</button>
+          <button type="button" id="typeIncome" class="seg-btn">Income</button>
+        </div>
+        <label>Date
+          <input type="date" id="fDate" required>
+        </label>
+        <label>Category
+          <select id="fCategory"></select>
+        </label>
+        <label>Memo
+          <input type="text" id="fMemo" placeholder="e.g. Weekly groceries" maxlength="60">
+        </label>
+        <label>Amount (¥)
+          <input type="number" id="fAmount" min="1" step="1" placeholder="0" required>
+        </label>
+        <button type="submit" class="add-btn">Add entry</button>
+        <p class="form-hint">Saved in this browser (localStorage). Nothing leaves your device.</p>
+      </form>
+    </section>
+  </div>
+
+  <section class="panel budgets-panel">
+    <div class="panel-head">
+      <h2>Category budgets</h2>
+      <span class="panel-note">Monthly targets for this month's spending</span>
+    </div>
+    <div id="budgetList" class="budget-list"></div>
+  </section>
+
+  <section class="panel entries-panel">
+    <div class="panel-head">
+      <h2>Entries</h2>
+      <span class="panel-note" id="entriesNote"></span>
+    </div>
+    <ul id="entryList" class="entry-list"></ul>
+    <p id="emptyNote" class="empty" hidden>No entries this month yet. Add your first one above.</p>
+    <div class="danger-row">
+      <button id="clearAll" class="danger-btn">Delete all data</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Kakeibo keeps your household book the way the paper notebooks did: one line at a time, honestly added up. All data stays in your browser's local storage.</p>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
