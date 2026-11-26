@@ -1,5 +1,7 @@
 # Kakeibo — household budget, simply kept
 
+[![make.fun · best-household-budget-site-20261126-1457](https://make.fun/badge/best-household-budget-site-20261126-1457.svg)](https://make.fun/bounty/best-household-budget-site-20261126-1457) [![rank](https://make.fun/badge/best-household-budget-site-20261126-1457/Satoimooimo1218/makefun-budget-site/rank.svg)](https://make.fun/bounty/best-household-budget-site-20261126-1457) [![reward](https://make.fun/badge/best-household-budget-site-20261126-1457/Satoimooimo1218/makefun-budget-site/reward.svg)](https://make.fun/bounty/best-household-budget-site-20261126-1457)
+
 An original household budget site for make.fun's "Make the best household
 budget site" bounty, in the spirit of the Japanese paper 家計簿 (kakeibo):
 one honest line per purchase, added up at the end of the month.
@@ -36,3 +38,7 @@ of the running site in headless Chrome (three desktop views and one
 also travel as base64 text (`screenshots/*.png.b64`) because the upload
 route is text-only, and `main.ts` decodes them back when the PNG itself
 is absent.
+
+## Referral
+
+Building on make.fun too? Join with referral code **jwj4pxny**: https://make.fun/r/jwj4pxny
